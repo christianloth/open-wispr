@@ -10,6 +10,17 @@ public class ModelDownloader: NSObject, URLSessionDownloadDelegate {
     private var destPath: URL?
 
     public static func download(modelSize: String, onProgress: ((Double) -> Void)? = nil) throws {
+        if ParakeetEngine.isParakeet(modelSize) {
+            if ParakeetEngine.modelExists(modelSize) {
+                print("Model '\(modelSize)' already exists")
+                return
+            }
+            print("Downloading \(modelSize) model from HuggingFace (FluidInference)...")
+            try ParakeetEngine.download(modelSize)
+            print("Model downloaded")
+            return
+        }
+
         let modelFileName = "ggml-\(modelSize).bin"
         try downloadFile(named: modelFileName, from: "\(baseURL)/\(modelFileName)", onProgress: onProgress)
     }

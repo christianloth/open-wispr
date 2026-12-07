@@ -267,10 +267,12 @@ public struct Config: Codable {
         "medium",
         "large-v3-turbo", "large-v3-turbo-q8_0", "large-v3-turbo-q5_0",
         "large-v3",
+        "parakeet-v3", "parakeet-v2",
     ]
 
     public static let modelAliases: [String: String] = [
         "large": "large-v3",
+        "parakeet": "parakeet-v3",
     ]
 
     public static func resolveModelAlias(_ size: String) -> String {
@@ -278,7 +280,7 @@ public struct Config: Codable {
     }
 
     public static func isEnglishOnlyModel(_ name: String) -> Bool {
-        return name.hasSuffix(".en") || name.contains(".en-")
+        return name.hasSuffix(".en") || name.contains(".en-") || name == ParakeetEngine.v2
     }
 
     public static let defaultMaxRecordings = 0

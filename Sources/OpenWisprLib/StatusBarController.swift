@@ -143,7 +143,9 @@ class StatusBarController: NSObject {
             let target = MenuItemTarget { [weak self] in
                 var cfg = Config.load()
                 cfg.language = lang.code
-                if lang.code != "en" && cfg.modelSize.hasSuffix(".en") {
+                if lang.code != "en" && cfg.modelSize == ParakeetEngine.v2 {
+                    cfg.modelSize = ParakeetEngine.v3
+                } else if lang.code != "en" && cfg.modelSize.hasSuffix(".en") {
                     let base = String(cfg.modelSize.dropLast(3))
                     if Config.supportedModels.contains(base) {
                         cfg.modelSize = base

@@ -3,10 +3,14 @@ import PackageDescription
 
 let package = Package(
     name: "open-wispr",
-    platforms: [.macOS(.v13)],
+    platforms: [.macOS(.v14)],
+    dependencies: [
+        .package(url: "https://github.com/FluidInference/FluidAudio.git", from: "0.18.5"),
+    ],
     targets: [
         .target(
             name: "OpenWisprLib",
+            dependencies: [.product(name: "FluidAudio", package: "FluidAudio")],
             path: "Sources/OpenWisprLib",
             linkerSettings: [
                 .linkedFramework("CoreAudio"),

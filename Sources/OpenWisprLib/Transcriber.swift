@@ -19,6 +19,10 @@ public class Transcriber {
     }
 
     public func transcribe(audioURL: URL) throws -> String {
+        if ParakeetEngine.isParakeet(modelSize) {
+            return try ParakeetEngine.transcribe(modelName: modelSize, audioURL: audioURL)
+        }
+
         guard let whisperPath = Transcriber.findWhisperBinary() else {
             throw TranscriberError.whisperNotFound
         }
@@ -189,6 +193,7 @@ public class Transcriber {
     }
 
     public static func modelExists(modelSize: String) -> Bool {
+        if ParakeetEngine.isParakeet(modelSize) { return ParakeetEngine.modelExists(modelSize) }
         return findModel(modelSize: modelSize) != nil
     }
 
